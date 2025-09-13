@@ -1,0 +1,26 @@
+﻿@model List<PaupProject.Models.Product>
+@using QuestPDF.Fluent
+@using QuestPDF.Helpers
+
+<h2>Receipt</h2>
+
+@if (!Model.Any())
+{
+    <p>No purchase data available.</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var product in Model)
+        {
+            <li class="list-group-item">@product.Name - $@product.Price</li>
+        }
+    </ul>
+
+    <p><strong>Total: $@Model.Sum(p => p.Price)</strong></p>
+
+    <form asp-action="DownloadReceiptPdf" method="post">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-primary">Download PDF</button>
+    </form>
+}

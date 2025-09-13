@@ -1,0 +1,39 @@
+﻿@model List<PaupProject.Models.Product>
+@{
+    var username = ViewBag.Username as string;
+}
+
+<h2>Our Phones</h2>
+<div class="row">
+    @foreach (var product in Model)
+    {
+        <div class="col-md-3 mb-4">
+            <div class="card">
+                <img src="@Url.Content($"~{product.ImageUrl}")" alt="@product.Name" class="card-img-top" />
+                <div class="card-body">
+                    <h5 class="card-title">@product.Name</h5>
+                    <p class="card-text">$@product.Price</p>
+
+                    @if (!string.IsNullOrEmpty(username))
+                    {
+                        if (username != "Admin")
+                        {
+                            <form asp-action="AddToCart" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <button type="submit" class="btn btn-primary">Buy</button>
+                            </form>
+                        }
+                    }
+                    else
+                    {
+                        <a asp-area="" asp-controller="Home" asp-action="Login" class="btn btn-primary">
+                            Buy
+                        </a>
+                    }
+
+                </div>
+            </div>
+        </div>
+    }
+</div>

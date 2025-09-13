@@ -1,0 +1,40 @@
+﻿@model List<PaupProject.Models.UserOrdersViewModel>
+
+<h2>Manage Users & Orders</h2>
+
+@foreach (var user in Model)
+{
+    <div class="card mb-3">
+        <div class="card-header">
+            <strong>@user.Username</strong>
+        </div>
+        <div class="card-body">
+            @if (user.Orders.Any())
+            {
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Purchase Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in user.Orders)
+                        {
+                            <tr>
+                                <td>@order.ProductName</td>
+                                <td>$@order.Price</td>
+                                <td>@order.PurchaseDate.ToString("yyyy-MM-dd HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p>No orders yet.</p>
+            }
+        </div>
+    </div>
+}

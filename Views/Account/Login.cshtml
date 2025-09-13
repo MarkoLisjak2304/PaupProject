@@ -1,0 +1,31 @@
+﻿@model PaupProject.Models.LoginModel
+
+<h2>Login</h2>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div style="color:red;">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}
+
+@if (ViewBag.Success != null)
+{
+    <div style="color:green;">@ViewBag.Success</div>
+}
+
+<form asp-action="Login" method="post">
+    @Html.AntiForgeryToken()
+    <div>
+        <label>Username:</label>
+        <input asp-for="Username" />
+    </div>
+    <div>
+        <label>Password:</label>
+        <input asp-for="Password" type="password" />
+    </div>
+    <button type="submit">Login</button>
+</form>
